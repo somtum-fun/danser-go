@@ -211,7 +211,9 @@ func run() {
 			}
 
 			if rp.PlayMode != 0 {
-				panic("Modes other than osu!standard are not supported")
+				// Taiko/catch/mania or a lazer custom ruleset (anything outside osu!standard):
+				// danser only knows the osu! ruleset, so exit cleanly instead of panicking.
+				log.Fatalf("Replay's ruleset (PlayMode=%d) isn't osu!standard; danser doesn't render this ruleset. Exiting.", rp.PlayMode)
 			}
 
 			if rp.ReplayData == nil || len(rp.ReplayData) < 2 {
